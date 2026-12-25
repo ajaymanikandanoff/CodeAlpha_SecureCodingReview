@@ -1,0 +1,31 @@
+Run started:2026-12-25 14:23:56.192247+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 151
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.10
+[tester]	WARNING	nosec encountered (B105), but no failed test on file D:\projects\CodeAlpha_SecureCodingReview\secure_app\app.py:135
+[tester]	WARNING	nosec encountered (B105), but no failed test on file D:\projects\CodeAlpha_SecureCodingReview\secure_app\app.py:137
+[tester]	WARNING	nosec encountered (B105), but no failed test on file D:\projects\CodeAlpha_SecureCodingReview\secure_app\app.py:136

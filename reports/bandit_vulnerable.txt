@@ -1,0 +1,97 @@
+Run started:2026-12-25 14:23:55.666341+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:13:0
+12	import sqlite3
+13	import subprocess
+14	from pathlib import Path
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'super-secret-dev-key-do-not-use'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:23:13
+22	# FINDING-02 (CWE-798): Hardcoded cryptographic secret
+23	SECRET_KEY = "super-secret-dev-key-do-not-use"
+24	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:51:11
+50	def hash_password_weak(password: str) -> str:
+51	    return hashlib.md5(password.encode("utf-8")).hexdigest()
+52	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:59:14
+58	    # FINDING-01 (CWE-89): SQL Injection via f-string concatenation
+59	    query = f"SELECT id, username, role, password_hash FROM users WHERE username = '{username}' AND password_hash = '{pw_hash}'"
+60	    row = conn.execute(query).fetchone()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:72:25
+71	    # FINDING-06b (CWE-639): Missing authentication & ownership check (IDOR)
+72	    row = conn.execute(f"SELECT id, owner_id, title, content FROM notes WHERE id = {note_id}").fetchone()
+73	    conn.close()
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:83:13
+82	    cmd = f"ping -n 1 {hostname}" if os.name == "nt" else f"ping -c 1 {hostname}"
+83	    result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=5)
+84	    return {"output": result.stdout, "errors": result.stderr}
+
+--------------------------------------------------
+>> Issue: [B506:yaml_load] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().
+   Severity: Medium   Confidence: High
+   CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b506_yaml_load.html
+   Location: D:\projects\CodeAlpha_SecureCodingReview\vulnerable_app\app.py:98:13
+97	    # FINDING-05 (CWE-502): Unsafe YAML deserialization using FullLoader / Loader
+98	    parsed = yaml.load(raw_yaml, Loader=yaml.Loader)
+99	    return {"imported": parsed}
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 73
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 3
+		High: 2
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 2
+		High: 4
+Files skipped (0):
+
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.10
